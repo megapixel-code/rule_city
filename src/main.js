@@ -1,7 +1,7 @@
 import './style.css'
 
 import * as THREE from 'three';
-import WebGL from 'three/addons/capabilities/WebGL.js';
+import WebGL from 'three/addons/capabilities/WebGL.js'; // NOTE: doubting the usefulness of this
 
 function init_camera(){
    const fov = 75;
@@ -25,6 +25,16 @@ function init_lights(scene){
    const directional_light = new THREE.DirectionalLight(0xFFFFFF);
    directional_light.target.position.set(-1, -5, -2);
    scene.add(ambient_light, directional_light, directional_light.target);
+}
+
+function init_event_listeners(){
+   window.addEventListener('resize', on_screen_resize);
+}
+
+function on_screen_resize(){
+   renderer.setSize(window.innerWidth, window.innerHeight);
+   camera.aspect = window.innerWidth / window.innerHeight;
+   camera.updateProjectionMatrix();
 }
 
 var max_building_height = 0;
@@ -62,6 +72,7 @@ const camera = init_camera();
 const renderer = init_renderer();
 function main() {
    init_lights(scene);
+   init_event_listeners();
 
    const my_box = mk_building(5, 0xFF00AA);
    scene.add(my_box);
