@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import WebGL from 'three/addons/capabilities/WebGL.js'; // NOTE: doubting the usefulness of this
 
 import * as globals from './globals.js'
 
@@ -29,8 +28,8 @@ export function init_lights(scene){
 
 export function init_event_listeners(){
    window.addEventListener('resize', () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      globals.renderer.setSize(window.innerWidth, window.innerHeight);
+      globals.camera.aspect = window.innerWidth / window.innerHeight;
+      globals.camera.updateProjectionMatrix();
    });
 }
